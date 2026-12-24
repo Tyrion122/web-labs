@@ -11,3 +11,5 @@ lab6 https://tyrion122.github.io/web-labs/lab6/
 lab7 https://tyrion122.github.io/web-labs/lab7/
 
 lab8 https://tyrion122.github.io/web-labs/lab8/
+
+lab9 https://tyrion122.github.io/web-labs/lab9/
