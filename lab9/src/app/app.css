@@ -1,0 +1,36 @@
+:host { display: block; overflow-wrap: anywhere; }
+section, footer { scroll-margin-top: 94px; }
+button { font-family: inherit; }
+.jump, .reset { color: #176b3a; }
+.reset { background: none; border: none; font: inherit; text-decoration: underline; cursor: pointer; }
+.sensor-form {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+.form__group, input, select, .sensor-card { min-width: 0; }
+.sensor-form .btn { min-height: 42px; }
+.sensor-card.inactive { background: #f4f7fa; border-left-color: #94a3b8; }
+.inactive .sensor-card__title, .inactive .sensor-card__value { color: #64748b; }
+.sensor-card__header, .actions { flex-wrap: wrap; }
+.sensor-card__footer { margin-top: auto; }
+.actions { display: flex; gap: 10px; }
+.actions .btn { padding: 9px 14px; font-size: .92rem; }
+.switch { background: #e6f4ec; color: #176b3a; }
+.switch:hover { background: #ccecd8; }
+.delete { background: #fef2f2; color: #b91c1c; }
+.delete:hover { background: #fee2e2; }
+@media (max-width: 960px) {
+    .header { position: static; }
+    section, footer { scroll-margin-top: 0; }
+    .sensor-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .sensor-form { grid-template-columns: minmax(0, 1fr); }
+    .active-sensors__box, .sensor-filters, .sensor-card { padding: 13px; }
+    .sensor-filters__district { flex-wrap: wrap; }
+    .nav { gap: 6px 16px; }
+    .section { padding: 24px 0; }
+}
