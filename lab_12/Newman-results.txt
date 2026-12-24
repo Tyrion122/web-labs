@@ -1,0 +1,207 @@
+newman
+
+Акустична варта • MongoDB 12
+
+→ GET /api/sensors • 200
+  GET http://localhost:3000/api/sensors [200 OK, 9.03kB, 57ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?status=active • 200
+  GET http://localhost:3000/api/sensors?status=active [200 OK, 4.59kB, 15ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?location=Львів • 200
+  GET http://localhost:3000/api/sensors?location=Львів [200 OK, 1.99kB, 14ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?minBattery=20&maxBattery=80 • 200
+  GET http://localhost:3000/api/sensors?minBattery=20&maxBattery=80 [200 OK, 4.62kB, 11ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?search=Sensor • 200
+  GET http://localhost:3000/api/sensors?search=Sensor [200 OK, 9.03kB, 24ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?isOnline=true • 200
+  GET http://localhost:3000/api/sensors?isOnline=true [200 OK, 4.59kB, 18ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?status=active&location=Львів • 200
+  GET http://localhost:3000/api/sensors?status=active&location=Львів [200 OK, 1.1kB, 10ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?search=missing • 200
+  GET http://localhost:3000/api/sensors?search=missing [200 OK, 235B, 30ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /statistics/by-location • 200
+  GET http://localhost:3000/api/sensors/statistics/by-location [200 OK, 726B, 15ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /statistics/low-battery • 200
+  GET http://localhost:3000/api/sensors/statistics/low-battery [200 OK, 821B, 19ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /statistics/top-noise?limit=5 • 200
+  GET http://localhost:3000/api/sensors/statistics/top-noise?limit=5 [200 OK, 721B, 10ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?sort=batteryLevel&order=asc • 200
+  GET http://localhost:3000/api/sensors?sort=batteryLevel&order=asc [200 OK, 9.03kB, 16ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?sort=noiseLevel&order=desc • 200
+  GET http://localhost:3000/api/sensors?sort=noiseLevel&order=desc [200 OK, 9.03kB, 10ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?page=2&limit=10 • 200
+  GET http://localhost:3000/api/sensors?page=2&limit=10 [200 OK, 3.23kB, 16ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET ?page=4&limit=10 • 200
+  GET http://localhost:3000/api/sensors?page=4&limit=10 [200 OK, 307B, 18ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /statistics/summary • 200
+  GET http://localhost:3000/api/sensors/statistics/summary [200 OK, 334B, 13ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /statistics/by-status • 200
+  GET http://localhost:3000/api/sensors/statistics/by-status [200 OK, 336B, 11ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /search?location=Львів&minNoise=40&page=1&limit=5 • 200
+  GET http://localhost:3000/api/sensors/search?location=Львів&minNoise=40&page=1&limit=5 [200 OK, 781B, 6ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /search?minNoise=140 • 200
+  GET http://localhost:3000/api/sensors/search?minNoise=140 [200 OK, 306B, 8ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ GET /1 • 400
+  GET http://localhost:3000/api/sensors/1 [400 Bad Request, 272B, 4ms]
+  ✓  HTTP 400
+
+→ GET ?minNoise=90&maxNoise=40 • 400
+  GET http://localhost:3000/api/sensors?minNoise=90&maxNoise=40 [400 Bad Request, 275B, 2ms]
+  ✓  HTTP 400
+
+→ GET ?limit=101 • 400
+  GET http://localhost:3000/api/sensors?limit=101 [400 Bad Request, 261B, 5ms]
+  ✓  HTTP 400
+
+→ GET ?unknown=1 • 400
+  GET http://localhost:3000/api/sensors?unknown=1 [400 Bad Request, 263B, 4ms]
+  ✓  HTTP 400
+
+→ GET ?isOnline=1 • 400
+  GET http://localhost:3000/api/sensors?isOnline=1 [400 Bad Request, 264B, 4ms]
+  ✓  HTTP 400
+
+→ GET ?status=broken • 400
+  GET http://localhost:3000/api/sensors?status=broken [400 Bad Request, 262B, 3ms]
+  ✓  HTTP 400
+
+→ GET ?sort=fake • 400
+  GET http://localhost:3000/api/sensors?sort=fake [400 Bad Request, 260B, 7ms]
+  ✓  HTTP 400
+
+→ GET ?page=1.5 • 400
+  GET http://localhost:3000/api/sensors?page=1.5 [400 Bad Request, 260B, 3ms]
+  ✓  HTTP 400
+
+→ POST /api/sensors • 400
+  POST http://localhost:3000/api/sensors [400 Bad Request, 364B, 25ms]
+  ✓  HTTP 400
+
+→ POST /api/sensors • 400
+  POST http://localhost:3000/api/sensors [400 Bad Request, 281B, 6ms]
+  ✓  HTTP 400
+
+→ POST /api/sensors • 400
+  POST http://localhost:3000/api/sensors [400 Bad Request, 342B, 10ms]
+  ✓  HTTP 400
+
+→ POST /api/sensors • 400
+  POST http://localhost:3000/api/sensors [400 Bad Request, 274B, 3ms]
+  ✓  HTTP 400
+
+→ POST /api/sensors • 400
+  POST http://localhost:3000/api/sensors [400 Bad Request, 279B, 7ms]
+  ✓  HTTP 400
+
+→ POST /api/sensors • 201
+  POST http://localhost:3000/api/sensors [201 Created, 496B, 11ms]
+  ✓  HTTP 201
+  ✓  JSON
+
+→ GET /{{sensorId}} • 200
+  GET http://localhost:3000/api/sensors/6b2d583c2ee62debadc35230 [200 OK, 491B, 12ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ PUT /{{sensorId}} • 200
+  PUT http://localhost:3000/api/sensors/6b2d583c2ee62debadc35230 [200 OK, 491B, 19ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ PATCH /{{sensorId}} • 200
+  PATCH http://localhost:3000/api/sensors/6b2d583c2ee62debadc35230 [200 OK, 493B, 7ms]
+  ✓  HTTP 200
+  ✓  JSON
+
+→ PATCH /{{sensorId}} • 400
+  PATCH http://localhost:3000/api/sensors/6b2d583c2ee62debadc35230 [400 Bad Request, 353B, 16ms]
+  ✓  HTTP 400
+
+→ DELETE /{{sensorId}} • 204
+  DELETE http://localhost:3000/api/sensors/6b2d583c2ee62debadc35230 [204 No Content, 134B, 6ms]
+  ✓  HTTP 204
+  ✓  Empty
+
+→ GET /{{sensorId}} • 404
+  GET http://localhost:3000/api/sensors/6b2d583c2ee62debadc35230 [404 Not Found, 263B, 5ms]
+  ✓  HTTP 404
+
+→ DELETE /{{sensorId}} • 404
+  DELETE http://localhost:3000/api/sensors/6b2d583c2ee62debadc35230 [404 Not Found, 263B, 5ms]
+  ✓  HTTP 404
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               40 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               40 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               64 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 1455ms                                   │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 57.94kB (approx)                        │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 12ms [min: 2ms, max: 57ms, s.d.: 9ms] │
+└──────────────────────────────────────────────────────────────┘

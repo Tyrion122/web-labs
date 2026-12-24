@@ -1,0 +1,187 @@
+@baseUrl = http://localhost:3000
+@id = 675400000000000000000001
+
+GET {{baseUrl}}/api/sensors
+
+###
+
+GET {{baseUrl}}/api/sensors?status=active
+
+###
+
+GET {{baseUrl}}/api/sensors?location=Львів
+
+###
+
+GET {{baseUrl}}/api/sensors?minBattery=20&maxBattery=80
+
+###
+
+GET {{baseUrl}}/api/sensors?search=Sensor
+
+###
+
+GET {{baseUrl}}/api/sensors?isOnline=true
+
+###
+
+GET {{baseUrl}}/api/sensors?status=active&location=Львів
+
+###
+
+GET {{baseUrl}}/api/sensors?search=missing
+
+###
+
+GET {{baseUrl}}/api/sensors/statistics/by-location
+
+###
+
+GET {{baseUrl}}/api/sensors/statistics/low-battery
+
+###
+
+GET {{baseUrl}}/api/sensors/statistics/top-noise?limit=5
+
+###
+
+GET {{baseUrl}}/api/sensors?sort=batteryLevel&order=asc
+
+###
+
+GET {{baseUrl}}/api/sensors?sort=noiseLevel&order=desc
+
+###
+
+GET {{baseUrl}}/api/sensors?page=2&limit=10
+
+###
+
+GET {{baseUrl}}/api/sensors?page=4&limit=10
+
+###
+
+GET {{baseUrl}}/api/sensors/statistics/summary
+
+###
+
+GET {{baseUrl}}/api/sensors/statistics/by-status
+
+###
+
+GET {{baseUrl}}/api/sensors/search?location=Львів&minNoise=40&page=1&limit=5
+
+###
+
+GET {{baseUrl}}/api/sensors/search?minNoise=140
+
+###
+
+GET {{baseUrl}}/api/sensors/1
+
+###
+
+GET {{baseUrl}}/api/sensors?minNoise=90&maxNoise=40
+
+###
+
+GET {{baseUrl}}/api/sensors?limit=101
+
+###
+
+GET {{baseUrl}}/api/sensors?unknown=1
+
+###
+
+GET {{baseUrl}}/api/sensors?isOnline=1
+
+###
+
+GET {{baseUrl}}/api/sensors?status=broken
+
+###
+
+GET {{baseUrl}}/api/sensors?sort=fake
+
+###
+
+GET {{baseUrl}}/api/sensors?page=1.5
+
+###
+
+POST {{baseUrl}}/api/sensors
+Content-Type: application/json
+
+{"name": "Demo-test", "location": "Львів", "batteryLevel": 101, "noiseLevel": 45}
+
+###
+
+POST {{baseUrl}}/api/sensors
+Content-Type: application/json
+
+{"name": "Demo-test", "location": "Львів", "batteryLevel": 50, "noiseLevel": "45"}
+
+###
+
+POST {{baseUrl}}/api/sensors
+Content-Type: application/json
+
+{"name": "Demo-test", "location": "Львів", "batteryLevel": 50, "noiseLevel": 45, "status": "wrong"}
+
+###
+
+POST {{baseUrl}}/api/sensors
+Content-Type: application/json
+
+{"name": "Demo-test", "location": "Львів", "batteryLevel": 50, "noiseLevel": 45, "_id": "abc"}
+
+###
+
+POST {{baseUrl}}/api/sensors
+Content-Type: application/json
+
+{"name": "Demo-test", "location": "Львів", "batteryLevel": 50, "noiseLevel": 45, "isOnline": "true"}
+
+###
+
+POST {{baseUrl}}/api/sensors
+Content-Type: application/json
+
+{"name": "Demo-test", "location": "Львів", "batteryLevel": 50, "noiseLevel": 45}
+
+###
+
+GET {{baseUrl}}/api/sensors/{{id}}
+
+###
+
+PUT {{baseUrl}}/api/sensors/{{id}}
+Content-Type: application/json
+
+{"batteryLevel": 75}
+
+###
+
+PATCH {{baseUrl}}/api/sensors/{{id}}
+Content-Type: application/json
+
+{"isOnline": false}
+
+###
+
+PATCH {{baseUrl}}/api/sensors/{{id}}
+Content-Type: application/json
+
+{"noiseLevel": 141}
+
+###
+
+DELETE {{baseUrl}}/api/sensors/{{id}}
+
+###
+
+GET {{baseUrl}}/api/sensors/{{id}}
+
+###
+
+DELETE {{baseUrl}}/api/sensors/{{id}}

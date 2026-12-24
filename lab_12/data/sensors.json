@@ -1,0 +1,272 @@
+[
+  {
+    "name": "Sensor-001",
+    "location": "Львів",
+    "district": "Центральний",
+    "status": "active",
+    "batteryLevel": 12,
+    "noiseLevel": 30,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-002",
+    "location": "Львів",
+    "district": "Північний",
+    "status": "inactive",
+    "batteryLevel": 25,
+    "noiseLevel": 42,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-003",
+    "location": "Львів",
+    "district": "Південний",
+    "status": "maintenance",
+    "batteryLevel": 45,
+    "noiseLevel": 54,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-004",
+    "location": "Львів",
+    "district": "Східний",
+    "status": "active",
+    "batteryLevel": 65,
+    "noiseLevel": 66,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-005",
+    "location": "Львів",
+    "district": "Західний",
+    "status": "active",
+    "batteryLevel": 85,
+    "noiseLevel": 78,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-006",
+    "location": "Львів",
+    "district": "Центральний",
+    "status": "inactive",
+    "batteryLevel": 95,
+    "noiseLevel": 90,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-007",
+    "location": "Київ",
+    "district": "Центральний",
+    "status": "active",
+    "batteryLevel": 13,
+    "noiseLevel": 31,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-008",
+    "location": "Київ",
+    "district": "Північний",
+    "status": "inactive",
+    "batteryLevel": 26,
+    "noiseLevel": 43,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-009",
+    "location": "Київ",
+    "district": "Південний",
+    "status": "maintenance",
+    "batteryLevel": 46,
+    "noiseLevel": 55,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-010",
+    "location": "Київ",
+    "district": "Східний",
+    "status": "active",
+    "batteryLevel": 66,
+    "noiseLevel": 67,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-011",
+    "location": "Київ",
+    "district": "Західний",
+    "status": "active",
+    "batteryLevel": 86,
+    "noiseLevel": 79,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-012",
+    "location": "Київ",
+    "district": "Центральний",
+    "status": "inactive",
+    "batteryLevel": 96,
+    "noiseLevel": 91,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-013",
+    "location": "Одеса",
+    "district": "Центральний",
+    "status": "active",
+    "batteryLevel": 14,
+    "noiseLevel": 32,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-014",
+    "location": "Одеса",
+    "district": "Північний",
+    "status": "inactive",
+    "batteryLevel": 27,
+    "noiseLevel": 44,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-015",
+    "location": "Одеса",
+    "district": "Південний",
+    "status": "maintenance",
+    "batteryLevel": 47,
+    "noiseLevel": 56,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-016",
+    "location": "Одеса",
+    "district": "Східний",
+    "status": "active",
+    "batteryLevel": 67,
+    "noiseLevel": 68,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-017",
+    "location": "Одеса",
+    "district": "Західний",
+    "status": "active",
+    "batteryLevel": 87,
+    "noiseLevel": 80,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-018",
+    "location": "Одеса",
+    "district": "Центральний",
+    "status": "inactive",
+    "batteryLevel": 97,
+    "noiseLevel": 92,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-019",
+    "location": "Харків",
+    "district": "Центральний",
+    "status": "active",
+    "batteryLevel": 15,
+    "noiseLevel": 33,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-020",
+    "location": "Харків",
+    "district": "Північний",
+    "status": "inactive",
+    "batteryLevel": 28,
+    "noiseLevel": 45,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-021",
+    "location": "Харків",
+    "district": "Південний",
+    "status": "maintenance",
+    "batteryLevel": 48,
+    "noiseLevel": 57,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-022",
+    "location": "Харків",
+    "district": "Східний",
+    "status": "active",
+    "batteryLevel": 68,
+    "noiseLevel": 69,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-023",
+    "location": "Харків",
+    "district": "Західний",
+    "status": "active",
+    "batteryLevel": 88,
+    "noiseLevel": 81,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-024",
+    "location": "Харків",
+    "district": "Центральний",
+    "status": "inactive",
+    "batteryLevel": 98,
+    "noiseLevel": 93,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-025",
+    "location": "Тернопіль",
+    "district": "Центральний",
+    "status": "active",
+    "batteryLevel": 16,
+    "noiseLevel": 34,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-026",
+    "location": "Тернопіль",
+    "district": "Північний",
+    "status": "inactive",
+    "batteryLevel": 29,
+    "noiseLevel": 46,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-027",
+    "location": "Тернопіль",
+    "district": "Південний",
+    "status": "maintenance",
+    "batteryLevel": 49,
+    "noiseLevel": 58,
+    "isOnline": false
+  },
+  {
+    "name": "Sensor-028",
+    "location": "Тернопіль",
+    "district": "Східний",
+    "status": "active",
+    "batteryLevel": 69,
+    "noiseLevel": 70,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-029",
+    "location": "Тернопіль",
+    "district": "Західний",
+    "status": "active",
+    "batteryLevel": 89,
+    "noiseLevel": 82,
+    "isOnline": true
+  },
+  {
+    "name": "Sensor-030",
+    "location": "Тернопіль",
+    "district": "Центральний",
+    "status": "inactive",
+    "batteryLevel": 99,
+    "noiseLevel": 94,
+    "isOnline": false
+  }
+]

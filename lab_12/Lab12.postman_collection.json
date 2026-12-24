@@ -1,0 +1,952 @@
+{
+  "info": {
+    "name": "Акустична варта • MongoDB 12",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "sensorId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/sensors • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(30);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?status=active • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?status=active",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(15);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?location=Львів • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?location=Львів",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(6);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?minBattery=20&maxBattery=80 • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?minBattery=20&maxBattery=80",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(15);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?search=Sensor • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?search=Sensor",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(30);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?isOnline=true • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?isOnline=true",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(15);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?status=active&location=Львів • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?status=active&location=Львів",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(3);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?search=missing • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?search=missing",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /statistics/by-location • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/statistics/by-location",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /statistics/low-battery • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/statistics/low-battery",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /statistics/top-noise?limit=5 • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/statistics/top-noise?limit=5",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.length).to.eql(5);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?sort=batteryLevel&order=asc • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?sort=batteryLevel&order=asc",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect([d[0].batteryLevel,d[29].batteryLevel]).to.eql([12, 99]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?sort=noiseLevel&order=desc • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?sort=noiseLevel&order=desc",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect([d[0].noiseLevel,d[29].noiseLevel]).to.eql([94, 30]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?page=2&limit=10 • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?page=2&limit=10",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect([d.data.length,d.pagination.total]).to.eql([10, 30]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?page=4&limit=10 • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?page=4&limit=10",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.data.length).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /statistics/summary • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/statistics/summary",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d).to.eql({\"total\": 30, \"active\": 15, \"inactive\": 10, \"lowBattery\": 5, \"avgBattery\": 56.5, \"avgNoise\": 62, \"maxNoise\": 94});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /statistics/by-status • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/statistics/by-status",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.map(s=>s.total)).to.eql([15, 10, 5]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /search?location=Львів&minNoise=40&page=1&limit=5 • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/search?location=Львів&minNoise=40&page=1&limit=5",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect([d.data.length,d.pagination.total,d.pagination.totalPages]).to.eql([5, 5, 1]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /search?minNoise=140 • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/search?minNoise=140",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.pagination.total).to.eql(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /1 • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/1",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?minNoise=90&maxNoise=40 • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?minNoise=90&maxNoise=40",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?limit=101 • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?limit=101",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?unknown=1 • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?unknown=1",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?isOnline=1 • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?isOnline=1",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?status=broken • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?status=broken",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?sort=fake • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?sort=fake",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET ?page=1.5 • 400",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors?page=1.5",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/sensors • 400",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo-test\", \"location\": \"Львів\", \"batteryLevel\": 101, \"noiseLevel\": 45}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/sensors • 400",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo-test\", \"location\": \"Львів\", \"batteryLevel\": 50, \"noiseLevel\": \"45\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/sensors • 400",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo-test\", \"location\": \"Львів\", \"batteryLevel\": 50, \"noiseLevel\": 45, \"status\": \"wrong\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/sensors • 400",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo-test\", \"location\": \"Львів\", \"batteryLevel\": 50, \"noiseLevel\": 45, \"_id\": \"abc\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/sensors • 400",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo-test\", \"location\": \"Львів\", \"batteryLevel\": 50, \"noiseLevel\": 45, \"isOnline\": \"true\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/sensors • 201",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo-test\", \"location\": \"Львів\", \"batteryLevel\": 50, \"noiseLevel\": 45}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d._id).to.match(/^[a-f0-9]{24}$/); pm.expect(d.id).to.eql(d._id); pm.collectionVariables.set(\"sensorId\",d._id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /{{sensorId}} • 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/{{sensorId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.name).to.eql(\"Demo-test\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT /{{sensorId}} • 200",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/sensors/{{sensorId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"batteryLevel\": 75}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.batteryLevel).to.eql(75);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH /{{sensorId}} • 200",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/sensors/{{sensorId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"isOnline\": false}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"JSON\", () => {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.isOnline).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH /{{sensorId}} • 400",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/sensors/{{sensorId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"noiseLevel\": 141}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /{{sensorId}} • 204",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/sensors/{{sensorId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Empty\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /{{sensorId}} • 404",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors/{{sensorId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE /{{sensorId}} • 404",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/sensors/{{sensorId}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
