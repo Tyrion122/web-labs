@@ -1,0 +1,135 @@
+GET /   HTTP 200 OK
+{
+  "message": "Acoustic Watch API is running"
+}
+
+GET /api/sensors   HTTP 200 OK
+[
+  {
+    "id": 1,
+    "name": "Сенсор Центр",
+    "district": "Галицький",
+    "noiseLevel": 72,
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "name": "Сенсор Сихів",
+    "district": "Сихівський",
+    "noiseLevel": 65,
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "name": "Сенсор Левандівка",
+    "district": "Залізничний",
+    "noiseLevel": 58,
+    "status": "inactive"
+  },
+  {
+    "id": 4,
+    "name": "Сенсор Підзамче",
+    "district": "Шевченківський",
+    "noiseLevel": 76,
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "name": "Сенсор Новий Львів",
+    "district": "Сихівський",
+    "noiseLevel": 61,
+    "status": "active"
+  }
+]
+
+GET /api/sensors/1   HTTP 200 OK
+{
+  "id": 1,
+  "name": "Сенсор Центр",
+  "district": "Галицький",
+  "noiseLevel": 72,
+  "status": "active"
+}
+
+GET /api/sensors/999   HTTP 404 Not Found
+{
+  "message": "Sensor not found"
+}
+
+GET /api/sensors/active   HTTP 200 OK
+[
+  {
+    "id": 1,
+    "name": "Сенсор Центр",
+    "district": "Галицький",
+    "noiseLevel": 72,
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "name": "Сенсор Сихів",
+    "district": "Сихівський",
+    "noiseLevel": 65,
+    "status": "active"
+  },
+  {
+    "id": 4,
+    "name": "Сенсор Підзамче",
+    "district": "Шевченківський",
+    "noiseLevel": 76,
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "name": "Сенсор Новий Львів",
+    "district": "Сихівський",
+    "noiseLevel": 61,
+    "status": "active"
+  }
+]
+
+GET /api/sensors/critical   HTTP 200 OK
+[
+  {
+    "id": 1,
+    "name": "Сенсор Центр",
+    "district": "Галицький",
+    "noiseLevel": 72,
+    "status": "active"
+  },
+  {
+    "id": 4,
+    "name": "Сенсор Підзамче",
+    "district": "Шевченківський",
+    "noiseLevel": 76,
+    "status": "active"
+  }
+]
+
+GET /api/sensors/district/Сихівський   HTTP 200 OK
+[
+  {
+    "id": 2,
+    "name": "Сенсор Сихів",
+    "district": "Сихівський",
+    "noiseLevel": 65,
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "name": "Сенсор Новий Львів",
+    "district": "Сихівський",
+    "noiseLevel": 61,
+    "status": "active"
+  }
+]
+
+GET /api/sensors/stats   HTTP 200 OK
+{
+  "total": 5,
+  "active": 4,
+  "inactive": 1,
+  "criticalActive": 2,
+  "averageNoise": 68.5
+}
+
