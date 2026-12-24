@@ -13,3 +13,5 @@ lab7 https://tyrion122.github.io/web-labs/lab7/
 lab8 https://tyrion122.github.io/web-labs/lab8/
 
 lab10 https://acoustic-watch-server-i4y0.onrender.com
+
+Angular Static Site https://acoustic-watch-lab13-54sh.onrender.com
