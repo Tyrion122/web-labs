@@ -1,63 +1,81 @@
-import { test, before, after } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import sensors from '../src/data/sensors.js';
+import app from '../src/app.js';
 
-let server;
-let base;
+const server = app.listen(0, '127.0.0.1');
+await once(server, 'listening');
+after(() => server.close());
+const base = 'http://127.0.0.1:' + server.address().port + '/api/sensors';
+const park = { name: 'Сенсор Парк', district: 'Галицький', noiseLevel: 54, status: 'active' };
 
-before(async () => {
-  server = spawn(process.execPath, ['src/server.js'], {
-    env: { ...process.env, PORT: '0' },
-    stdio: ['ignore', 'pipe', 'inherit']
+async function request(path = '', method = 'GET', status = 200, data) {
+  const response = await fetch(base + path, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: typeof data === 'string' ? data : JSON.stringify(data)
   });
-  const [data] = await once(server.stdout, 'data', { signal: AbortSignal.timeout(5000) });
-  const port = data.toString().trim().split(' ').at(-1);
-  base = 'http://127.0.0.1:' + port;
-});
-
-after(() => server.kill());
-
-async function get(path, status = 200) {
-  const response = await fetch(base + path);
   assert.equal(response.status, status);
-  assert.match(response.headers.get('content-type'), /application\/json/);
+  if (status === 204) return assert.equal(await response.text(), '');
   return response.json();
 }
 
-test('Сервер працює', async () => {
-  assert.deepEqual(await get('/'), { message: 'Acoustic Watch API is running' });
-});
-
-test('П’ять датчиків', async () => {
-  const data = await get('/api/sensors');
-  assert.equal(data.length, 5);
-  assert.deepEqual(data, sensors);
-});
-
-test('Датчик за номером', async () => {
-  assert.deepEqual(await get('/api/sensors/1'), sensors[0]);
-});
-
-test('Невідомий датчик', async () => {
-  assert.deepEqual(await get('/api/sensors/999', 404), { message: 'Sensor not found' });
+test('Початкові дані та статистика', async () => {
+  assert.equal((await request()).length, 5);
+  assert.equal((await request('/1')).name, 'Сенсор Центр');
+  assert.deepEqual(await request('/stats'), { total: 5, active: 4, inactive: 1, averageNoiseLevel: 66.4 });
 });
 
 for (const [path, ids] of [
-  ['active', [1, 2, 4, 5]],
-  ['critical', [1, 4]],
-  ['district/Сихівський', [2, 5]],
-  ['district/Франківський', []]
+  ['/active', [1, 2, 4, 5]],
+  ['/critical', [1, 4]],
+  ['/district/Сихівський', [2, 5]],
+  ['?status=inactive', [3]],
+  ['?district=Галицький', [1]],
+  ['?district=Сихівський&status=active', [2, 5]],
+  ['?district=Сихівський&status=inactive', []]
 ]) {
-  test(path, async () => {
-    const data = await get('/api/sensors/' + path);
-    assert.deepEqual(data.map(sensor => sensor.id), ids);
-  });
+  test(path, async () => assert.deepEqual((await request(path)).map(s => s.id), ids));
 }
 
-test('Показники моніторингу', async () => {
-  assert.deepEqual(await get('/api/sensors/stats'), {
-    total: 5, active: 4, inactive: 1, criticalActive: 2, averageNoise: 68.5
-  });
+test('Некоректні й відсутні ID', async () => {
+  for (const method of ['GET', 'PUT', 'DELETE']) {
+    for (const id of ['abc', '0', '-1', '1.2', '1e2']) {
+      assert.equal((await request('/' + id, method, 400)).message, 'Invalid sensor ID');
+    }
+    assert.equal((await request('/999', method, 404)).message, 'Sensor not found');
+  }
+});
+
+test('Помилки JSON та полів', async () => {
+  assert.equal((await request('', 'POST', 400, '{')).message, 'Invalid JSON');
+  for (const invalid of [{ name: ' ' }, { district: '' }, { noiseLevel: -1 }, { noiseLevel: 150 }, { noiseLevel: '70' }, { status: 'unknown' }]) {
+    assert.equal((await request('', 'POST', 400, { ...park, ...invalid })).message, 'Invalid sensor data');
+  }
+  const original = await request('/1');
+  await request('/1', 'PUT', 400, { status: 'active' });
+  assert.deepEqual(await request('/1'), original);
+});
+
+test('Повний цикл CRUD та незмінний ID', async () => {
+  const created = await request('', 'POST', 201, { ...park, id: 100, name: ' Сенсор Парк ' });
+  assert.deepEqual(created, { ...park, id: 6 });
+  assert.deepEqual(await request('/6'), created);
+  const updated = { name: 'Сенсор Парк Оновлений', district: 'Личаківський', noiseLevel: 63, status: 'inactive' };
+  assert.deepEqual(await request('/6', 'PUT', 200, { ...updated, id: 77 }), { ...updated, id: 6 });
+  assert.equal((await request('/stats')).inactive, 2);
+  await request('/6', 'DELETE', 204);
+  await request('/6', 'GET', 404);
+});
+
+test('Межі 0 і 120, відсутність повторного ID', async () => {
+  const item = await request('', 'POST', 201, { ...park, noiseLevel: 0 });
+  assert.equal(item.id, 7);
+  await request('/7', 'PUT', 200, { ...park, noiseLevel: 120 });
+  await request('/7', 'DELETE', 204);
+});
+
+test('Статистика порожнього масиву', async () => {
+  for (const sensor of await request()) await request('/' + sensor.id, 'DELETE', 204);
+  assert.deepEqual(await request('/stats'), { total: 0, active: 0, inactive: 0, averageNoiseLevel: 0 });
 });
